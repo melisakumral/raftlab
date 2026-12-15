@@ -1,0 +1,14 @@
+{
+  "name": "double-fault",
+  "nodes": 5,
+  "seed": 42,
+  "duration_ms": 6000,
+  "client_every_ms": 250,
+  "faults": [
+    {"at_ms": 1500, "action": "crash-leader"},
+    {"at_ms": 2500, "action": "partition", "groups": [[1, 2], [3, 4, 5]]},
+    {"at_ms": 3000, "action": "propose", "cmd": "set z=7"},
+    {"at_ms": 4000, "action": "heal"},
+    {"at_ms": 4500, "action": "restart"}
+  ]
+}
