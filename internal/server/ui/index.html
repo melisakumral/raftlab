@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>raftlab</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-overview" viewBox="0 0 24 24"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-cluster" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2.4 2.6"/><circle cx="12" cy="4.5" r="2.4" fill="currentColor"/><circle cx="19.1" cy="14.3" r="2.4" fill="currentColor"/><circle cx="4.9" cy="14.3" r="2.4" fill="currentColor"/><circle cx="12" cy="19.5" r="1.4" fill="currentColor" opacity=".5"/></symbol>
+      <symbol id="i-log" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="4" width="4.5" height="4.5" rx="1"/><rect x="16.5" y="4" width="4.5" height="4.5" rx="1"/><rect x="3" y="10.5" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="10.5" width="4.5" height="4.5" rx="1"/><rect x="3" y="17" width="4.5" height="4.5" rx="1"/></g></symbol>
+      <symbol id="i-scen" viewBox="0 0 24 24"><path d="M5 4.5v15l13-7.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-hist" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3 4v4h4"/><path d="M12 7.5V12l3 2"/></g></symbol>
+      <symbol id="i-about" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.1"/></g></symbol>
+      <symbol id="i-crown" viewBox="0 0 24 16"><path d="M2 14.5h20L20.5 4l-5 4.5L12 1l-3.5 7.5-5-4.5z" fill="currentColor"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.4 7.5 10 4.3-1.6 7.5-5.4 7.5-10v-6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="app">
+    <aside class="side">
+      <a class="brand" href="#/overview" aria-label="raftlab overview">
+        <svg viewBox="0 0 48 48" class="brand-mark" aria-hidden="true">
+          <defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fc3"/><stop offset="1" stop-color="#8b5cff"/></linearGradient></defs>
+          <circle cx="24" cy="26" r="15" fill="none" stroke="url(#bm)" stroke-width="2.4" stroke-dasharray="5 4"/>
+          <circle cx="24" cy="11" r="5" fill="#ffc94a"/>
+          <circle cx="38.3" cy="30.6" r="4" fill="#ff4fc3"/>
+          <circle cx="9.7" cy="30.6" r="4" fill="#a67bff"/>
+          <circle cx="24" cy="41" r="3.2" fill="#ff8ad8"/>
+        </svg>
+        <span class="brand-word">raft<b>lab</b></span>
+      </a>
+      <nav class="nav" aria-label="Pages">
+        <a href="#/overview" data-page="overview"><svg><use href="#i-overview"/></svg><span>Overview</span><kbd>1</kbd></a>
+        <a href="#/cluster" data-page="cluster"><svg><use href="#i-cluster"/></svg><span>Cluster</span><kbd>2</kbd></a>
+        <a href="#/log" data-page="log"><svg><use href="#i-log"/></svg><span>Log table</span><kbd>3</kbd></a>
+        <a href="#/scenarios" data-page="scenarios"><svg><use href="#i-scen"/></svg><span>Scenarios</span><kbd>4</kbd></a>
+        <a href="#/history" data-page="history"><svg><use href="#i-hist"/></svg><span>Event history</span><kbd>5</kbd></a>
+        <a href="#/about" data-page="about"><svg><use href="#i-about"/></svg><span>About</span><kbd>6</kbd></a>
+      </nav>
+      <div class="side-foot">
+        <div class="clock-card">
+          <div class="clock-row"><span class="dot-live" id="liveDot"></span><span id="liveLabel">connecting</span></div>
+          <div class="clock-big" id="simClock">0.000 s</div>
+          <div class="clock-sub"><span id="scenLabel">-</span> · seed <span id="seedLabel">-</span></div>
+          <div class="clock-actions">
+            <button class="icon-btn" id="pauseBtn" title="Pause or resume (space)" aria-label="Pause or resume"><svg><use href="#i-pause"/></svg></button>
+            <label class="speed"><span>speed</span><input type="range" id="speed" min="0" max="5" step="1" value="2" aria-label="Simulation speed"><output id="speedOut">0.1x</output></label>
+          </div>
+        </div>
+        <button class="theme-btn" id="themeBtn" title="Toggle light and dark theme"><svg><use href="#i-sun"/></svg><span>Theme</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <h1 id="pageTitle">Overview</h1>
+          <p id="pageSub" class="sub">Live state of the simulated cluster</p>
+        </div>
+        <div class="chips">
+          <span class="chip"><i>term</i><b id="chipTerm">-</b></span>
+          <span class="chip gold"><svg class="crown-ico"><use href="#i-crown"/></svg><b id="chipLeader">-</b></span>
+          <span class="chip"><i>commit</i><b id="chipCommit">-</b></span>
+          <span class="chip safe" id="chipSafe"><svg><use href="#i-shield"/></svg><b>safe</b></span>
+        </div>
+      </header>
+
+      <!-- Overview -->
+      <section class="page" data-page="overview">
+        <div class="ov-grid">
+          <div class="card glass ring-card">
+            <div class="card-head"><h2>Cluster ring</h2><a class="link" href="#/cluster">open cluster</a></div>
+            <svg class="ring" id="ovRing" viewBox="0 0 520 440" role="img" aria-label="Servers arranged in a ring"></svg>
+          </div>
+          <div class="kpis">
+            <div class="card kpi"><div class="kpi-top"><span>Current term</span><svg class="spark" id="spTerm" viewBox="0 0 120 32"></svg></div><div class="kpi-val" id="kTerm">-</div><div class="kpi-sub" id="kTermSub">-</div></div>
+            <div class="card kpi gold"><div class="kpi-top"><span>Leader</span><svg class="crown-big"><use href="#i-crown"/></svg></div><div class="kpi-val" id="kLeader">-</div><div class="kpi-sub" id="kLeaderSub">-</div></div>
+            <div class="card kpi"><div class="kpi-top"><span>Committed index</span><svg class="spark" id="spCommit" viewBox="0 0 120 32"></svg></div><div class="kpi-val" id="kCommit">-</div><div class="kpi-sub" id="kCommitSub">-</div></div>
+            <div class="card kpi"><div class="kpi-top"><span>Messages / sim s</span><svg class="spark" id="spMsg" viewBox="0 0 120 32"></svg></div><div class="kpi-val" id="kMsg">-</div><div class="kpi-sub" id="kMsgSub">-</div></div>
+            <div class="card kpi"><div class="kpi-top"><span>Servers up</span><div class="pips" id="kPips"></div></div><div class="kpi-val" id="kUp">-</div><div class="kpi-sub" id="kUpSub">-</div></div>
+            <div class="card kpi"><div class="kpi-top"><span>Proposals</span><svg class="donut" id="kDonut" viewBox="0 0 36 36"></svg></div><div class="kpi-val" id="kProp">-</div><div class="kpi-sub" id="kPropSub">-</div></div>
+          </div>
+        </div>
+        <div class="card glass">
+          <div class="card-head"><h2>Leadership timeline</h2><span class="muted" id="tlNote">terms over simulated time</span></div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+        <div class="two">
+          <div class="card glass">
+            <div class="card-head"><h2>Safety properties</h2><span class="muted">checked after every step</span></div>
+            <ul class="safety" id="safety"></ul>
+          </div>
+          <div class="card glass">
+            <div class="card-head"><h2>Recent events</h2><a class="link" href="#/history">all events</a></div>
+            <ul class="feed" id="feed"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cluster -->
+      <section class="page" data-page="cluster">
+        <div class="cl-grid">
+          <div class="card glass stage">
+            <svg class="ring big" id="clRing" viewBox="0 0 640 560" role="img" aria-label="Servers arranged in a ring with messages in flight"></svg>
+            <div class="legend">
+              <span><i class="lg hb"></i>heartbeat</span>
+              <span><i class="lg ap"></i>append entries</span>
+              <span><i class="lg vr"></i>vote request</span>
+              <span><i class="lg rs"></i>reply</span>
+              <span><i class="lg cut"></i>cut link</span>
+            </div>
+            <div class="split-note" id="splitNote"></div>
+          </div>
+          <div class="controls">
+            <div class="card glass">
+              <div class="card-head"><h2>Servers</h2><span class="muted">click to crash or restart</span></div>
+              <div class="srv-list" id="srvList"></div>
+            </div>
+            <div class="card glass">
+              <div class="card-head"><h2>Faults</h2></div>
+              <div class="btn-grid">
+                <button class="btn danger" data-act="kill-leader">Crash leader</button>
+                <button class="btn" data-act="isolate-leader">Isolate leader</button>
+                <button class="btn" data-act="split">Split leader + 1</button>
+                <button class="btn ok" data-act="heal">Heal network</button>
+                <button class="btn ok" data-act="revive-all">Restart all</button>
+                <button class="btn ghost" data-act="reset">Reset run</button>
+              </div>
+              <label class="slider"><span>Message loss</span><input type="range" id="dropRate" min="0" max="60" step="5" value="0" aria-label="Message loss percent"><output id="dropOut">0%</output></label>
+            </div>
+            <div class="card glass">
+              <div class="card-head"><h2>Client</h2></div>
+              <form class="propose" id="proposeForm">
+                <input id="proposeCmd" maxlength="40" placeholder="set x=42" aria-label="Command to propose">
+                <button class="btn primary" type="submit">Propose</button>
+              </form>
+              <p class="hint" id="proposeMsg">Sent to the current leader. With no leader the proposal is refused.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Log table -->
+      <section class="page" data-page="log">
+        <div class="card glass">
+          <div class="card-head"><h2>Replicated logs</h2><span class="muted" id="logNote">-</span></div>
+          <div class="logwrap" id="logTable"></div>
+          <div class="log-legend">
+            <span><i class="cell-demo solid"></i>committed</span>
+            <span><i class="cell-demo hollow"></i>stored, not committed</span>
+            <span><i class="cell-demo bar"></i>commit index</span>
+            <span class="muted">colour = term; hover a cell for its command</span>
+          </div>
+        </div>
+        <div class="two">
+          <div class="card glass">
+            <div class="card-head"><h2>State machine</h2><span class="muted">committed writes applied in order</span></div>
+            <div class="kv" id="kv"></div>
+          </div>
+          <div class="card glass">
+            <div class="card-head"><h2>Replication progress</h2><span class="muted">leader's match index per server</span></div>
+            <div class="bars" id="matchBars"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scenarios -->
+      <section class="page" data-page="scenarios">
+        <div class="scen-toolbar card glass">
+          <label>Servers <select id="scNodes"><option value="0">default</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></label>
+          <label>Seed <input id="scSeed" type="number" min="0" value="1"></label>
+          <span class="muted">The same seed and interventions always produce the same history.</span>
+        </div>
+        <div class="scen-grid" id="scenGrid"></div>
+      </section>
+
+      <!-- Event history -->
+      <section class="page" data-page="history">
+        <div class="card glass replay">
+          <div class="card-head"><h2>Replay</h2><span class="muted" id="rpNote">pick an event to rebuild the cluster at that step</span></div>
+          <div class="rp-grid">
+            <svg class="ring" id="rpRing" viewBox="0 0 520 440" role="img" aria-label="Cluster at the selected event"></svg>
+            <div class="rp-side">
+              <div class="rp-event" id="rpEvent"></div>
+              <div class="rp-ctrl">
+                <button class="btn ghost" data-step="-10" title="Back 10 events">-10</button>
+                <button class="btn ghost" data-step="-1" title="Back one event ([)">-1</button>
+                <button class="btn primary" id="rpPlay" title="Play forward"><svg><use href="#i-play"/></svg></button>
+                <button class="btn ghost" data-step="1" title="Forward one event (])">+1</button>
+                <button class="btn ghost" data-step="10" title="Forward 10 events">+10</button>
+              </div>
+              <input type="range" id="rpSlider" min="0" max="0" value="0" aria-label="Event to replay">
+              <table class="mini-table" id="rpTable"></table>
+            </div>
+          </div>
+        </div>
+        <div class="card glass">
+          <div class="card-head">
+            <h2>Events</h2>
+            <div class="hist-tools">
+              <select id="hNode" aria-label="Server filter"><option value="0">all servers</option></select>
+              <label class="check"><input type="checkbox" id="hBeats"> heartbeats</label>
+              <a class="btn primary" id="exportBtn" href="#" download>Export trace</a>
+            </div>
+          </div>
+          <div class="kind-chips" id="kindChips"></div>
+          <ul class="events" id="events"></ul>
+          <div class="pager"><span id="hCount" class="muted"></span><button class="btn ghost" id="hMore">Load older</button></div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section class="page" data-page="about">
+        <div class="about">
+          <div class="card glass prose">
+            <h2>What you are looking at</h2>
+            <p>A bank does not keep its data on one server. Several servers hold the same data, so that when one fails the others carry on, and they must all agree on what that data is. <b>Raft</b> is the set of rules that lets servers elect a leader among themselves and keep identical logs.</p>
+            <p>raftlab runs 3 to 7 virtual servers inside one process, with no real network. Crash a server, cut the network in two, and watch the rest elect a new leader and keep replicating.</p>
+            <h3>How the simulation works</h3>
+            <p>Everything runs on a <b>deterministic, seeded discrete-event simulator</b>. Message latency, loss and election timeouts come from a seeded random source; time is simulated, not read from the clock. The same seed and the same interventions always produce the same history, which is why any run can be exported, replayed and stepped backwards.</p>
+            <p>Dashboard actions are recorded by simulation step. An exported trace holds the spec, the interventions and a SHA-256 digest of every event; <code>raftlab replay</code> re-runs it and refuses a trace that does not reproduce.</p>
+            <h3>The rules, briefly</h3>
+            <ul>
+              <li><b>Terms.</b> Time is divided into numbered terms. Each term begins with an election.</li>
+              <li><b>Elections.</b> A follower that hears nothing for 150-300 ms becomes a candidate, votes for itself and asks the others. A majority makes it leader. Each server votes once per term, and only for a candidate whose log is at least as up to date as its own.</li>
+              <li><b>Replication.</b> The leader appends client commands to its log and sends them with AppendEntries, which also serve as 50 ms heartbeats. An entry is committed once a majority stores it.</li>
+              <li><b>Repair.</b> A follower whose log disagrees rejects the append; the leader backs up and overwrites the conflicting tail. Committed entries are never overwritten.</li>
+            </ul>
+          </div>
+          <div class="about-side">
+            <div class="card glass prose">
+              <h3>Checked after every step</h3>
+              <ul class="props" id="propList"></ul>
+            </div>
+            <div class="card glass prose">
+              <h3>Command line</h3>
+              <pre><code>raftlab run -nodes 5 -seed 7 -crash-leader-at 3s
+raftlab scenario list
+raftlab scenario partition -export run.json
+raftlab replay run.json -step 640
+raftlab serve -scenario leader-crash</code></pre>
+            </div>
+            <div class="card glass prose">
+              <h3>Keyboard</h3>
+              <ul class="keys">
+                <li><kbd>1</kbd>-<kbd>6</kbd> switch page</li>
+                <li><kbd>space</kbd> pause or resume</li>
+                <li><kbd>[</kbd> <kbd>]</kbd> step the replay</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="token-gate" id="tokenGate" hidden>
+    <form class="card glass" id="tokenForm">
+      <h2>Access token</h2>
+      <p class="muted">The dashboard needs the token printed by <code>raftlab serve</code>.</p>
+      <input id="tokenInput" autocomplete="off" spellcheck="false" aria-label="Access token">
+      <button class="btn primary" type="submit">Open dashboard</button>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
