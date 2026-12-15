@@ -1,0 +1,8 @@
+/bin/
+/dist/
+/raftlab
+/raftlab.exe
+*.test
+*.out
+coverage.*
+.DS_Store
