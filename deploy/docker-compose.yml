@@ -1,0 +1,14 @@
+# Local demo: the dashboard is published on the host loopback only.
+#   RAFTLAB_TOKEN=change-me docker compose -f deploy/docker-compose.yml up --build
+# then open http://127.0.0.1:7979/?token=change-me
+services:
+  raftlab:
+    build:
+      context: ..
+    environment:
+      RAFTLAB_TOKEN: ${RAFTLAB_TOKEN:?set RAFTLAB_TOKEN}
+    command: ["serve", "-addr", "0.0.0.0:7979", "-allow-remote", "-scenario", "partition", "-warmup", "1s"]
+    ports:
+      - "127.0.0.1:7979:7979"
+    read_only: true
+    restart: unless-stopped
