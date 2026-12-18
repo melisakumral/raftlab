@@ -7,7 +7,7 @@ COPY internal ./internal
 ARG VERSION=dev
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /out/raftlab ./cmd/raftlab
 
-FROM alpine:3.21
+FROM alpine:3.25
 RUN adduser -D -H -u 10001 raftlab
 COPY --from=build /out/raftlab /usr/local/bin/raftlab
 USER raftlab
